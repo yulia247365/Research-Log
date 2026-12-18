@@ -1,0 +1,24 @@
+~/ara/hardware$ app=hello_world make simv
+build/verilator/Vara_tb_verilator  -l ram,~/ara/apps/bin/hello_world,elf
+Program header number 0 in `~/ara/apps/bin/hello_world' low is 80000000
+Program header number 0 in `~/ara/apps/bin/hello_world' high is 80000fbd
+Program header number 1 in `~/ara/apps/bin/hello_world' high is 8000139f
+Program header number 2 in `~/ara/apps/bin/hello_world' high is 800013c7
+Program header number 3 in `~/ara/apps/bin/hello_world' is not of type PT_LOAD; ignoring.
+Set `ram TOP.ara_tb_verilator.dut.i_ara_soc.i_dram 10 0x80000000 0x100000 write with offset: 0x0 write with size: 0x13c8
+Simulation of Ara
+=================
+
+
+Simulation running, end by pressing CTRL-c.
+Ariane says Hello!
+[hw-cycles]:           0
+[2720] -Info: ara_tb_verilator.sv:49: TOP.ara_tb_verilator: Core Test *** SUCCESS *** (tohost = 0)
+- ~/ara/hardware/tb/ara_tb_verilator.sv:52: Verilog $finish
+Received $finish() from Verilog, shutting down simulation.
+
+Simulation statistics
+=====================
+Executed cycles:  550
+Wallclock time:   0.24 s
+Simulation speed: 5666.67 cycles/s (5.66667 kHz)

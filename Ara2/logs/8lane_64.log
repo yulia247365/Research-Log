@@ -1,0 +1,72 @@
+~/ara/hardware$ make simv app=fmatmul config=8_lanes vlen=4096 veril_library=build/verilator_8lane 2>&1 | tee ~/ara/result_8lane_64.log
+build/verilator_8lane/Vara_tb_verilator  -l ram,~/ara/apps/bin/fmatmul,elf
+Program header number 0 in `~/ara/apps/bin/fmatmul' low is 80000000
+Program header number 0 in `~/ara/apps/bin/fmatmul' high is 80001a8b
+Program header number 1 in `~/ara/apps/bin/fmatmul' high is 80021abf
+Program header number 2 in `~/ara/apps/bin/fmatmul' high is 80021fc7
+Program header number 3 in `~/ara/apps/bin/fmatmul' high is 80022027
+Program header number 4 in `~/ara/apps/bin/fmatmul' is not of type PT_LOAD; ignoring.
+Set `ram TOP.ara_tb_verilator.dut.i_ara_soc.i_dram 20 0x80000000 0x100000 write with offset: 0x0 write with size: 0x22028
+Simulation of Ara
+=================
+
+
+Simulation running, end by pressing CTRL-c.
+
+=============
+=  FMATMUL  =
+=============
+
+
+
+------------------------------------------------------------
+Calculating a (4 x 4) x (4 x 4) matrix multiplication...
+------------------------------------------------------------
+
+Calculating fmatmul...
+The execution took 584 cycles.
+The performance is 0.219178 FLOP/cycle (1.369863% utilization).
+
+------------------------------------------------------------
+Calculating a (8 x 8) x (8 x 8) matrix multiplication...
+------------------------------------------------------------
+
+Calculating fmatmul...
+The execution took 848 cycles.
+The performance is 1.207547 FLOP/cycle (7.547170% utilization).
+
+------------------------------------------------------------
+Calculating a (16 x 16) x (16 x 16) matrix multiplication...
+------------------------------------------------------------
+
+Calculating fmatmul...
+The execution took 2260 cycles.
+The performance is 3.624779 FLOP/cycle (22.654867% utilization).
+
+------------------------------------------------------------
+Calculating a (32 x 32) x (32 x 32) matrix multiplication...
+------------------------------------------------------------
+
+Calculating fmatmul...
+The execution took 8070 cycles.
+The performance is 8.120942 FLOP/cycle (50.755890% utilization).
+
+------------------------------------------------------------
+Calculating a (64 x 64) x (64 x 64) matrix multiplication...
+------------------------------------------------------------
+
+Calculating fmatmul...
+The execution took 41729 cycles.
+The performance is 12.564116 FLOP/cycle (78.525726% utilization).
+Verifying result...
+Passed.
+[hw-cycles]:           0
+[537114] -Info: ara_tb_verilator.sv:49: TOP.ara_tb_verilator: Core Test *** SUCCESS *** (tohost = 0)
+- ~/ara/hardware/tb/ara_tb_verilator.sv:52: Verilog $finish
+Received $finish() from Verilog, shutting down simulation.
+
+Simulation statistics
+=====================
+Executed cycles:  4190d
+Wallclock time:   88.737 s
+Simulation speed: 3026.44 cycles/s (3.02644 kHz)
